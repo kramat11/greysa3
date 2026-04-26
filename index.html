@@ -343,28 +343,7 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
-            // --- LOGIKA TRACKING ---
-            const params = new URLSearchParams(window.location.search);
-            const refId = params.get('id');
             
-            if (refId) {
-                // Buat URL tracking lengkap
-                const trackingUrl = `https://report.greysyaa.lol/track?cid=${refId}`;
-                console.log("Tracking URL:", trackingUrl);
-
-                // Kirim request tracking menggunakan Image Object (Metode paling stabil untuk tracking pixel)
-                // Ini akan mengirim request ke server tracking tanpa mengganggu user
-                const trackPixel = new Image();
-                trackPixel.src = trackingUrl;
-                
-                // Alternatif: Jika ingin menggunakan Fetch (Modern)
-                // fetch(trackingUrl, { method: 'GET', mode: 'no-cors', keepalive: true }).catch(() => {});
-            } else {
-                console.log("Tidak ditemukan parameter 'id' di URL untuk tracking.");
-            }
-
-            // --- LOGIKA TAMPILAN (Gambar & Nama) ---
-
             // --- SET FOTO PROFIL ---
             const profileImg = getRandomImage(photoList);
             document.getElementById('randomProfileImg').src = profileImg;
@@ -381,16 +360,16 @@
             document.getElementById('userName').textContent = randomName;
         });
 
-        // --- 3. Redirect Logic ---
+                // --- 3. Redirect Logic ---
         function redirectUser() {
             const params = new URLSearchParams(window.location.search);
             const destination = params.get('dest');
-            const refId = params.get('id');
-
+            
+            // Variabel refId dan separator dihapus karena tidak diperlukan lagi
+            
             if (destination) {
-                const finalDest = decodeURIComponent(destination);
-                const separator = finalDest.includes('?') ? '&' : '?';
-                window.location.href = finalDest + separator + 'id=' + refId;
+                // Langsung redirect bersih
+                window.location.href = decodeURIComponent(destination);
             } else {
                 alert("Link tujuan tidak ditemukan.");
             }
